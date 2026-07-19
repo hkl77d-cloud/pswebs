@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --accent: #38bdf8;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            /* Even darker gradient */
+            background: linear-gradient(135deg, #050505 0%, #111113 100%);
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .btn-action {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .go-btn { background: var(--accent); color: #000; }
+        .com-btn { background: #1e1e24; color: #aaa; border: 1px solid #333; }
+        .btn-action:hover { transform: scale(1.05); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .btn {
+            background: var(--glass);
+            padding: 20px;
+            text-decoration: none;
+            color: #ddd;
+            text-align: center;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-box">
+        <input type="text" id="urlInput" placeholder="Enter URL or search term...">
+        <button class="btn-action go-btn" onclick="launchGo()">Go</button>
+        <button class="btn-action com-btn" onclick="launchDotCom()">.com</button>
+    </div>
+
+    <div class="grid">
+        <a href="https://gemini.google.com/app" target="_blank" class="btn">Gemini</a>
+        <a href="https://google.com" target="_blank" class="btn">Google</a>
+        <a href="https://snapchat.com" target="_blank" class="btn">Snapchat</a>
+        <a href="https://web.whatsapp.com" target="_blank" class="btn">WhatsApp</a>
+        <a href="https://chatgpt.com" target="_blank" class="btn">ChatGPT</a>
+        <a href="https://www.instagram.com" target="_blank" class="btn">Instagram</a>
+        <a href="https://www.tiktok.com" target="_blank" class="btn">TikTok</a>
+        <a href="https://www.youtube.com" target="_blank" class="btn">YouTube</a>
+        <a href="https://discord.com" target="_blank" class="btn">Discord</a>
+    </div>
+
+    <script>
+        function launchGo() {
+            let val = document.getElementById('urlInput').value.trim();
+            if (!val) return;
+
+            if (val.includes('.') || val.startsWith('http')) {
+                if (!val.startsWith('http')) val = 'https://' + val;
+                window.open(val, '_blank');
+            } else {
+                window.open('https://www.google.com/search?q=' + encodeURIComponent(val), '_blank');
+            }
+        }
+
+        function launchDotCom() {
+            let val = document.getElementById('urlInput').value.trim();
+            if (!val) return;
+            window.open('https://' + val + '.com', '_blank');
+        }
+    </script>
+</body>
+</html>
